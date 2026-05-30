@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster Survivors - Play Free Online Game</title>
+  <meta
+    name="description"
+    content="Play Monster Survivors online for free. Enter a fast survival arena, dodge waves of enemies, collect upgrades, and fight to last as long as possible."
+  />
+  <meta
+    name="keywords"
+    content="Monster Survivors, Monster Survivors online, play Monster Survivors, survival game, free online game, browser game"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <link rel="canonical" href="https://monstersurvivors.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://monstersurvivors.com/" />
+  <meta property="og:title" content="Monster Survivors - Play Free Online Game" />
+  <meta
+    property="og:description"
+    content="Play Monster Survivors online for free and survive escalating arena battles directly in your browser."
+  />
+  <meta property="og:site_name" content="Monster Survivors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Monster Survivors - Play Free Online Game" />
+  <meta
+    name="twitter:description"
+    content="Dodge, upgrade, and survive in Monster Survivors, a free online survival game for desktop and mobile browsers."
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Avenir Next', 'SF Pro Display', 'Helvetica Neue', 'sans-serif'],
+            body: ['Avenir Next', 'SF Pro Text', 'Helvetica Neue', 'sans-serif']
+          },
+          colors: {
+            appleBlue: '#007AFF',
+            appleGreen: '#34C759',
+            appleOrange: '#FF9500',
+            appleRed: '#FF3B30',
+            appleInk: '#1D1D1F',
+            appleGray: '#F5F5F7',
+            appleLine: '#D2D2D7'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --apple-blue: #007aff;
+      --apple-green: #34c759;
+      --apple-orange: #ff9500;
+      --apple-red: #ff3b30;
+      --apple-ink: #1d1d1f;
+      --apple-muted: #6e6e73;
+      --apple-gray: #f5f5f7;
+      --apple-line: #d2d2d7;
+      --surface: rgba(255, 255, 255, 0.78);
+      --shadow: 0 24px 80px rgba(29, 29, 31, 0.14);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--apple-ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 122, 255, 0.16), transparent 28rem),
+        radial-gradient(circle at 88% 10%, rgba(52, 199, 89, 0.14), transparent 24rem),
+        linear-gradient(180deg, #ffffff 0%, var(--apple-gray) 48%, #ffffff 100%);
+      font-family: "Avenir Next", "SF Pro Text", "Helvetica Neue", sans-serif;
+      text-rendering: optimizeLegibility;
+    }
+
+    .glass-panel {
+      background: var(--surface);
+      border: 1px solid rgba(210, 210, 215, 0.72);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .game-frame-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid rgba(210, 210, 215, 0.82);
+      border-radius: 24px;
+      background: #000;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.22);
+      aspect-ratio: 16 / 9;
+    }
+
+    .game-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .soft-grid {
+      background-image:
+        linear-gradient(rgba(29, 29, 31, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29, 29, 31, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 72%);
+    }
+
+    .accent-line {
+      background: linear-gradient(90deg, var(--apple-blue), var(--apple-green), var(--apple-orange), var(--apple-red));
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 0.72rem;
+      height: 0.72rem;
+      margin-right: 0.7rem;
+      border-radius: 999px;
+      background: var(--apple-blue);
+      box-shadow: 16px 0 0 var(--apple-green), 32px 0 0 var(--apple-orange);
+      vertical-align: 0.08rem;
+    }
+
+    .copy-block p {
+      color: var(--apple-muted);
+      line-height: 1.8;
+    }
+
+    .feature-card {
+      border: 1px solid rgba(210, 210, 215, 0.78);
+      background: rgba(255, 255, 255, 0.7);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 122, 255, 0.38);
+      box-shadow: 0 16px 40px rgba(29, 29, 31, 0.1);
+    }
+
+    .stat-pill {
+      border: 1px solid rgba(210, 210, 215, 0.82);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (max-width: 768px) {
+      .game-frame-wrap {
+        border-radius: 18px;
+        aspect-ratio: 4 / 3;
+      }
+
+      .section-title::before {
+        width: 0.58rem;
+        height: 0.58rem;
+        margin-right: 0.56rem;
+        box-shadow: 12px 0 0 var(--apple-green), 24px 0 0 var(--apple-orange);
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Monster Survivors",
+      "url": "https://monstersurvivors.com/",
+      "description": "Monster Survivors is a free online survival game where players dodge enemy waves, collect upgrades, and fight to stay alive in a fast arena.",
+      "genre": ["Survival", "Action", "Arcade"],
+      "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "playMode": "SinglePlayer",
+      "isAccessibleForFree": true
+    }
+  </script>
+</head>
+
+<body>
+  <div class="soft-grid pointer-events-none fixed inset-0 -z-10"></div>
+
+  <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+    <a href="https://monstersurvivors.com/" class="flex items-center gap-3" aria-label="Monster Survivors home">
+      <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-appleInk text-lg font-black text-white shadow-lg">MS</span>
+      <span class="text-sm font-semibold tracking-wide text-appleInk">MonsterSurvivors.com</span>
+    </a>
+    <nav class="hidden items-center gap-6 text-sm font-semibold text-neutral-600 md:flex" aria-label="Main navigation">
+      <a class="transition hover:text-appleBlue" href="#play">Play</a>
+      <a class="transition hover:text-appleBlue" href="#about">About</a>
+      <a class="transition hover:text-appleBlue" href="#tips">Tips</a>
+      <a class="transition hover:text-appleBlue" href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="play" class="mx-auto grid min-h-[calc(100vh-5rem)] w-full max-w-7xl content-start gap-8 px-5 pb-14 pt-2 sm:px-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:pt-8">
+      <div class="order-2 lg:order-1">
+        <div class="mb-5 flex flex-wrap items-center gap-3">
+          <span class="rounded-full bg-appleBlue px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white">Free Online Game</span>
+          <span class="rounded-full bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-appleInk ring-1 ring-appleLine">No Download</span>
+        </div>
+
+        <h1 class="max-w-4xl font-display text-5xl font-black leading-[0.95] text-appleInk sm:text-6xl lg:text-7xl">
+          Monster Survivors
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-lg font-medium leading-8 text-neutral-600 sm:text-xl">
+          Survive relentless enemy waves, collect powerful upgrades, and keep moving in Monster Survivors, a fast free online survival game.
+        </p>
+
+        <div class="mt-7 game-frame-wrap" aria-label="Monster Survivors online game iframe">
+          <iframe
+            src="https://cloud.onlinegames.io/games/2025/unity/monster-survivors/index-og.html"
+            title="Play Monster Survivors Online"
+            loading="eager"
+            allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <aside class="order-1 glass-panel rounded-[28px] p-5 lg:order-2 lg:sticky lg:top-6">
+        <div class="accent-line mb-5 h-1.5 rounded-full"></div>
+        <h2 class="text-2xl font-black text-appleInk">Game Overview</h2>
+        <p class="mt-3 text-sm leading-7 text-neutral-600">
+          Monster Survivors is built around quick decisions, constant movement, and upgrade-driven runs. Jump in from your browser and start a fresh survival attempt in seconds.
+        </p>
+        <dl class="mt-6 grid gap-3 text-sm">
+          <div class="stat-pill flex items-center justify-between rounded-2xl px-4 py-3">
+            <dt class="font-semibold text-neutral-500">Game Type</dt>
+            <dd class="font-bold text-appleInk">Survival Action</dd>
+          </div>
+          <div class="stat-pill flex items-center justify-between rounded-2xl px-4 py-3">
+            <dt class="font-semibold text-neutral-500">Platform</dt>
+            <dd class="font-bold text-appleInk">Browser</dd>
+          </div>
+          <div class="stat-pill flex items-center justify-between rounded-2xl px-4 py-3">
+            <dt class="font-semibold text-neutral-500">Price</dt>
+            <dd class="font-bold text-appleGreen">Free</dd>
+          </div>
+          <div class="stat-pill flex items-center justify-between rounded-2xl px-4 py-3">
+            <dt class="font-semibold text-neutral-500">Install</dt>
+            <dd class="font-bold text-appleInk">Not Required</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="about" class="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div>
+          <h2 class="section-title text-3xl font-black text-appleInk sm:text-4xl">About Monster Survivors</h2>
+          <p class="mt-5 text-lg leading-8 text-neutral-600">
+            Monster Survivors is an online browser game focused on survival, positioning, and smart upgrade choices. Each run throws the player into a dangerous arena where pressure builds quickly and every second matters.
+          </p>
+        </div>
+        <div class="copy-block rounded-[28px] border border-appleLine bg-white/70 p-6 shadow-sm sm:p-8">
+          <p>
+            The core appeal of Monster Survivors comes from its simple loop: move, evade, power up, and survive longer than the last attempt. Enemy waves keep the arena active, while upgrades give each run a different rhythm. Because the game plays directly in an iframe, visitors can start immediately on desktop, tablet, or mobile without installing software.
+          </p>
+          <p class="mt-4">
+            For players searching for Monster Survivors online, this page provides fast access to the game and clear information about the experience. The layout is built to keep the playable area prominent while still giving search engines useful, readable context about the game.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white/72 py-14">
+      <div class="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <h2 class="section-title text-3xl font-black text-appleInk sm:text-4xl">How to Play</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="feature-card rounded-3xl p-6">
+            <span class="text-3xl font-black text-appleBlue">01</span>
+            <h3 class="mt-4 text-xl font-black text-appleInk">Keep Moving</h3>
+            <p class="mt-3 text-sm leading-7 text-neutral-600">Stay ahead of enemy pressure and avoid getting trapped near the edge of the arena.</p>
+          </article>
+          <article class="feature-card rounded-3xl p-6">
+            <span class="text-3xl font-black text-appleGreen">02</span>
+            <h3 class="mt-4 text-xl font-black text-appleInk">Collect Upgrades</h3>
+            <p class="mt-3 text-sm leading-7 text-neutral-600">Pick improvements that match your run and help you handle larger waves.</p>
+          </article>
+          <article class="feature-card rounded-3xl p-6">
+            <span class="text-3xl font-black text-appleOrange">03</span>
+            <h3 class="mt-4 text-xl font-black text-appleInk">Control Space</h3>
+            <p class="mt-3 text-sm leading-7 text-neutral-600">Use open lanes, circle around danger, and create room before enemies close in.</p>
+          </article>
+          <article class="feature-card rounded-3xl p-6">
+            <span class="text-3xl font-black text-appleRed">04</span>
+            <h3 class="mt-4 text-xl font-black text-appleInk">Survive Longer</h3>
+            <p class="mt-3 text-sm leading-7 text-neutral-600">Treat every attempt as practice and push for a better survival time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8">
+      <h2 class="section-title text-3xl font-black text-appleInk sm:text-4xl">Game Features</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <div class="rounded-[28px] border border-appleLine bg-white/70 p-7">
+          <h3 class="text-xl font-black text-appleInk">Instant Browser Play</h3>
+          <p class="mt-3 leading-7 text-neutral-600">Launch Monster Survivors directly from the page with no download, account, or setup required.</p>
+        </div>
+        <div class="rounded-[28px] border border-appleLine bg-white/70 p-7">
+          <h3 class="text-xl font-black text-appleInk">Fast Survival Runs</h3>
+          <p class="mt-3 leading-7 text-neutral-600">Short sessions make the game easy to replay, while rising pressure keeps every attempt active.</p>
+        </div>
+        <div class="rounded-[28px] border border-appleLine bg-white/70 p-7">
+          <h3 class="text-xl font-black text-appleInk">Desktop and Mobile Ready</h3>
+          <p class="mt-3 leading-7 text-neutral-600">The responsive layout keeps the iframe, text, and controls readable across common screen sizes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tips" class="bg-appleInk py-14 text-white">
+      <div class="mx-auto grid w-full max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <h2 class="section-title text-3xl font-black sm:text-4xl">Monster Survivors Tips</h2>
+          <p class="mt-5 text-lg leading-8 text-white/72">
+            Strong runs come from planning your movement before the arena gets crowded. Build space early, then use upgrades to handle the next wave before it arrives.
+          </p>
+        </div>
+        <ul class="grid gap-4 text-white/78">
+          <li class="rounded-3xl border border-white/12 bg-white/8 p-5">Avoid standing still, even when your current position feels safe.</li>
+          <li class="rounded-3xl border border-white/12 bg-white/8 p-5">Choose upgrades that solve your weakest point instead of only chasing damage.</li>
+          <li class="rounded-3xl border border-white/12 bg-white/8 p-5">Move toward open space before enemies surround the center of the arena.</li>
+          <li class="rounded-3xl border border-white/12 bg-white/8 p-5">Replay often, because early decisions can change the entire pace of a run.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8">
+      <h2 class="section-title text-3xl font-black text-appleInk sm:text-4xl">Frequently Asked Questions</h2>
+      <div class="mt-8 divide-y divide-appleLine rounded-[28px] border border-appleLine bg-white/78">
+        <details class="group p-6" open>
+          <summary class="cursor-pointer text-lg font-black text-appleInk">Can I play Monster Survivors for free?</summary>
+          <p class="mt-3 leading-7 text-neutral-600">Yes. Monster Survivors can be played online for free directly in your browser.</p>
+        </details>
+        <details class="group p-6">
+          <summary class="cursor-pointer text-lg font-black text-appleInk">Does Monster Survivors require installation?</summary>
+          <p class="mt-3 leading-7 text-neutral-600">No installation is required. The game runs inside the embedded web iframe on this page.</p>
+        </details>
+        <details class="group p-6">
+          <summary class="cursor-pointer text-lg font-black text-appleInk">Can I play on mobile?</summary>
+          <p class="mt-3 leading-7 text-neutral-600">The page is responsive for mobile screens. Actual control support can depend on the embedded game and your device browser.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-appleLine bg-white/80 px-5 py-8 sm:px-8">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-3 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2026 MonsterSurvivors.com. All rights reserved.</p>
+      <a class="font-semibold text-appleBlue transition hover:text-appleInk" href="#play">Play Monster Survivors</a>
+    </div>
+  </footer>
+</body>
+</html>
